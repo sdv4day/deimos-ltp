@@ -1,0 +1,67 @@
+{
+	"authors": [
+		"sdv"
+	],
+	"subPackages": [
+		{
+			"libs-windows-x86_64": [
+				"$PACKAGE_DIR/ltp/target/release/ltp.dll"
+			],
+			"targetType": "sourceLibrary",
+			"copyFiles-windows-x86_64": [
+				"$PACKAGE_DIR/ltp/target/release/ltp.dll"
+			],
+			"dependencies": {
+				"requests": "~>2.2.0"
+			},
+			"name": "shared",
+			"sourcePaths": [
+				"source"
+			],
+			"excludedSourceFiles": [
+				"source/app.d"
+			],
+			"copyFiles": [
+				"$PACKAGE_DIR/model/cws_model.bin",
+				"$PACKAGE_DIR/model/pos_model.bin",
+				"$PACKAGE_DIR/model/ner_model.bin"
+			]
+		},
+		{
+			"libs-windows-x86_64": [
+				"$PACKAGE_DIR/ltp/target/release/ltp",
+				"ntdll"
+			],
+			"targetType": "staticLibrary",
+			"dependencies": {
+				"requests": "~>2.2.0"
+			},
+			"name": "static",
+			"copyFiles": [
+				"$PACKAGE_DIR/model/cws_model.bin",
+				"$PACKAGE_DIR/model/pos_model.bin",
+				"$PACKAGE_DIR/model/ner_model.bin"
+			]
+		},
+		{
+			"dependencies": {
+				"winconsole": {
+					"path": "m:/dev/winconsole"
+				},
+				"deimos-ltp:shared": "*"
+			},
+			"targetType": "executable",
+			"targetName": "ltp",
+			"name": "cli"
+		}
+	],
+	"license": "proprietary",
+	"copyright": "Copyright © 2026, sdv",
+	"name": "deimos-ltp",
+	"description": "A minimal D application.",
+	"dependencies": {
+		"deimos-ltp:static": "*",
+		"silly": ">=1.2.0-dev.2 <1.3.0-0"
+	},
+	"targetType": "none"
+}
